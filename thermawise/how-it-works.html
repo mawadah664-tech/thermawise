@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ThermaWise | How it works</title>
+
+<style>
+:root{
+  --bg:#0F172A;
+  --card:#1E293B;
+  --text:#FAFAFA;
+  --text2:#F2F2F2;
+
+  --safe:#22C55E;
+  --warn:#F59E0B;
+  --prot:#EF4444;
+
+  --muted: rgba(242,242,242,.72);
+  --b1: rgba(255,255,255,.08);
+  --b2: rgba(255,255,255,.12);
+
+  --r16:16px;
+  --shadowA: 0 18px 55px rgba(0,0,0,.38);
+  --shadowB: 0 10px 22px rgba(0,0,0,.25);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x:hidden;
+
+  /* premium depth like the other pages */
+  background:
+    radial-gradient(900px 520px at 18% 12%, rgba(34,197,94,.10), transparent 60%),
+    radial-gradient(850px 520px at 84% 28%, rgba(245,158,11,.08), transparent 62%),
+    radial-gradient(950px 620px at 60% 90%, rgba(239,68,68,.08), transparent 65%),
+    linear-gradient(180deg, rgba(255,255,255,.03), transparent 40%),
+    var(--bg);
+}
+
+/* ===== Navbar ===== */
+.navbar{
+  position: sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 60px;
+  background: rgba(15,23,42,.58);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+.brand::before{
+  content:"";
+  width:10px;height:10px;
+  border-radius:50%;
+  background: var(--safe);
+  box-shadow: 0 0 18px rgba(34,197,94,.45);
+  display:inline-block;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.nav-links a{
+  text-decoration:none;
+  color:var(--text2);
+  opacity:.75;
+  padding:10px 10px;
+  border-radius:10px;
+  transition:.22s ease;
+  font-size:14px;
+}
+.nav-links a:hover{
+  opacity:1;
+  background: rgba(255,255,255,.06);
+}
+.nav-links a.active{
+  opacity:1;
+  background: rgba(34,197,94,.10);
+  border:1px solid rgba(34,197,94,.18);
+}
+
+/* ===== Layout ===== */
+.container{
+  width:min(1100px, 92vw);
+  margin:auto;
+  padding:56px 0 64px;
+}
+
+.header{
+  max-width: 72ch;
+  margin-bottom: 26px;
+}
+h1{
+  margin:0 0 10px;
+  font-size:34px;
+  letter-spacing:-.3px;
+}
+.lead{
+  margin:0;
+  color: rgba(242,242,242,.72);
+  line-height:1.75;
+  font-size:14.5px;
+}
+
+/* ===== Steps ===== */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top: 22px;
+}
+
+.step-card{
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(30,41,59,.70), rgba(15,23,42,.48));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: var(--shadowB);
+  padding:18px 18px 16px;
+  position:relative;
+  overflow:hidden;
+  transition:.22s ease;
+}
+
+.step-card::before{
+  content:"";
+  position:absolute;
+  inset:-120px auto auto -120px;
+  width:240px;height:240px;
+  background: radial-gradient(circle, rgba(34,197,94,.12), transparent 65%);
+  opacity:.45;
+  pointer-events:none;
+}
+
+.step-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(120deg, rgba(255,255,255,.07), transparent 44%);
+  opacity:.12;
+  pointer-events:none;
+}
+
+.step-card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.14);
+  box-shadow: 0 18px 45px rgba(0,0,0,.30);
+}
+
+/* Step head (icon + title) */
+.step-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom: 10px;
+}
+
+.step-ico{
+  width:38px;height:38px;
+  border-radius: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.step-ico svg{
+  width:20px;height:20px;
+  fill:none;
+  stroke: rgba(242,242,242,.90);
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.step-title{
+  font-size:16px;
+  margin:0;
+  letter-spacing:.15px;
+}
+
+.step-desc{
+  margin:0;
+  color: rgba(242,242,242,.74);
+  line-height:1.75;
+  font-size:13.5px;
+}
+
+/* subtle connector line on desktop */
+.flow{
+  position:relative;
+  margin-top: 10px;
+}
+.flow::before{
+  content:"";
+  position:absolute;
+  left: calc(16.66% + 10px);
+  right: calc(16.66% + 10px);
+  top: 24px;
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+  opacity:.9;
+  pointer-events:none;
+}
+
+/* Focus */
+a:focus-visible{
+  outline: 2px solid rgba(34,197,94,.35);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Responsive */
+@media (max-width: 920px){
+  .navbar{ padding:16px 18px; }
+  .steps{ grid-template-columns: 1fr; }
+  .flow::before{ display:none; }
+  h1{ font-size:28px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="brand">ThermaWise</div>
+
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a class="active" href="how-it-works.html">How it works</a>
+    <a href="future.html">Future</a>
+    <a href="more.html">More</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="header">
+    <h1>How ThermaWise Works</h1>
+    <p class="lead">
+      A simple flow: monitor battery telemetry, predict thermal behavior, then trigger protection actions before overheating happens.
+    </p>
+  </div>
+
+  <div class="flow">
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-ico" aria-hidden="true" title="Monitoring">
+            <!-- sensor icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v2"></path>
+              <path d="M6.2 6.2l1.4 1.4"></path>
+              <path d="M3 12h2"></path>
+              <path d="M6.2 17.8l1.4-1.4"></path>
+              <path d="M12 19v2"></path>
+              <path d="M17.8 17.8l-1.4-1.4"></path>
+              <path d="M19 12h2"></path>
+              <path d="M17.8 6.2l-1.4 1.4"></path>
+              <circle cx="12" cy="12" r="3.2"></circle>
+            </svg>
+          </div>
+          <h2 class="step-title">Monitoring</h2>
+        </div>
+        <p class="step-desc">
+          Sensors connected to an ESP32 collect battery data in real time, including temperature, voltage, current, and state of charge.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-ico" aria-hidden="true" title="Prediction">
+            <!-- AI chip icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v3"></path>
+              <path d="M12 18v3"></path>
+              <path d="M3 12h3"></path>
+              <path d="M18 12h3"></path>
+              <rect x="8" y="8" width="8" height="8" rx="2"></rect>
+              <path d="M9 9.5h.01"></path>
+              <path d="M15 9.5h.01"></path>
+              <path d="M9 14.5h.01"></path>
+              <path d="M15 14.5h.01"></path>
+            </svg>
+          </div>
+          <h2 class="step-title">Prediction</h2>
+        </div>
+        <p class="step-desc">
+          An AI model analyzes battery behavior and predicts potential thermal risks based on historical patterns and environmental conditions.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-ico" aria-hidden="true" title="Protection">
+            <!-- shield icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3l7 4v6c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"></path>
+              <path d="M9.5 12l1.8 1.8L15 10"></path>
+            </svg>
+          </div>
+          <h2 class="step-title">Protection</h2>
+        </div>
+        <p class="step-desc">
+          If the system predicts unsafe conditions, ThermaWise automatically reduces battery load and sends alerts to prevent overheating.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "now": {
+    "temperature": 35,
+    "voltage": 48.1,
+    "current": 11.2,
+    "soc_percent": 82,
+    "status": "Safe",
+    "risk_score": 72
+  },
+  "prediction": {
+    "horizon_minutes": 30,
+    "predicted_temperature": 38.2
+  },
+  "timeseries": [
+    {"t":"10:00","temp":32},
+    {"t":"10:05","temp":33},
+    {"t":"10:10","temp":34},
+    {"t":"10:15","temp":35},
+    {"t":"10:20","temp":36},
+    {"t":"10:25","temp":37}
+  ]
+}

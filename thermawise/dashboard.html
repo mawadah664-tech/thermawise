@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThermaWise Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+  --bg:#0F172A;
+  --card:#1E293B;
+  --text:#FAFAFA;
+  --text2:#F2F2F2;
+
+  --safe:#22C55E;
+  --warn:#F59E0B;
+  --prot:#EF4444;
+
+  --muted: rgba(242,242,242,.72);
+  --b1: rgba(255,255,255,.08);
+
+  --r16:16px;
+  --shadowB: 0 10px 22px rgba(0,0,0,.25);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x:hidden;
+
+  background:
+    radial-gradient(900px 520px at 18% 12%, rgba(34,197,94,.10), transparent 60%),
+    radial-gradient(850px 520px at 84% 28%, rgba(245,158,11,.08), transparent 62%),
+    radial-gradient(950px 620px at 60% 90%, rgba(239,68,68,.08), transparent 65%),
+    linear-gradient(180deg, rgba(255,255,255,.03), transparent 40%),
+    var(--bg);
+}
+
+/* ===== Navbar ===== */
+.navbar{
+  position: sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 60px;
+  background: rgba(15,23,42,.58);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+.logo::before{
+  content:"";
+  width:10px;height:10px;
+  border-radius:50%;
+  background: var(--safe);
+  box-shadow: 0 0 18px rgba(34,197,94,.45);
+  display:inline-block;
+}
+.nav-links a{
+  margin-left:10px;
+  text-decoration:none;
+  color:var(--text2);
+  opacity:.75;
+  padding:10px 10px;
+  border-radius:10px;
+  transition:.22s ease;
+  font-size:14px;
+}
+.nav-links a:hover{
+  opacity:1;
+  background: rgba(255,255,255,.06);
+}
+
+/* ===== Layout ===== */
+.container{
+  width:min(1100px, 92vw);
+  margin:auto;
+  padding:28px 0 44px;
+}
+h1{
+  margin: 0 0 14px;
+  font-size:22px;
+  letter-spacing:.2px;
+}
+
+/* ===== KPI Grid (balanced) ===== */
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:12px;
+  margin-bottom:14px;
+}
+.span-3{ grid-column: span 3; }
+.span-6{ grid-column: span 6; }
+
+/* ===== Cards ===== */
+.card{
+  border-radius: var(--r16);
+  background: linear-gradient(180deg, rgba(30,41,59,.74), rgba(15,23,42,.50));
+  border: 1px solid var(--b1);
+  box-shadow: var(--shadowB);
+  padding:14px 14px 12px;
+  position:relative;
+  overflow:hidden;
+  transition: .22s ease;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-120px auto auto -120px;
+  width:220px;height:220px;
+  background: radial-gradient(circle, rgba(34,197,94,.12), transparent 65%);
+  opacity:.55;
+  pointer-events:none;
+}
+.card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.12);
+  box-shadow: 0 18px 42px rgba(0,0,0,.28);
+}
+.card-title{
+  font-size:11.5px;
+  color: var(--muted);
+  opacity:.95;
+}
+.card-value{
+  font-size:18px;
+  margin-top:6px;
+  font-weight:800;
+  letter-spacing:.3px;
+  line-height:1.12;
+}
+
+/* ===== Risk Gauge Card (balanced + centered) ===== */
+#gaugeBox{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height: 210px;     /* أكثر توازن */
+  gap:10px;
+  padding:16px 14px 14px;
+}
+#riskGauge{
+  width:200px !important;
+  height:200px !important;
+  display:block;
+}
+#risk{
+  font-size:20px;
+  margin:0;
+}
+
+/* ===== Prediction Card (balanced) ===== */
+#predictionCard{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height: 210px;
+}
+#prediction{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:.35px;
+}
+
+/* ===== Status Banner ===== */
+.status-box{
+  border-radius: var(--r16);
+  background: rgba(30,41,59,.55);
+  border: 1px solid var(--b1);
+  box-shadow: var(--shadowB);
+  padding:12px 14px;
+  margin: 12px 0 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.status-box::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(120deg, rgba(255,255,255,.06), transparent 38%);
+  opacity:.18;
+  pointer-events:none;
+}
+.status-label{
+  font-size:12px;
+  color: rgba(242,242,242,.78);
+  letter-spacing:.2px;
+}
+#status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing:.25px;
+}
+#status::before{
+  content:"";
+  width:8px;height:8px;
+  border-radius:50%;
+  background: currentColor;
+  box-shadow: 0 0 14px rgba(34,197,94,.25);
+}
+.safe{ color: var(--safe); }
+.warning{ color: var(--warn); }
+.protection{ color: var(--prot); }
+
+/* ===== Chart Card ===== */
+.chart-box{
+  margin-top: 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(30,41,59,.62), rgba(15,23,42,.52));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow:
+    0 18px 55px rgba(0,0,0,.38),
+    0 0 0 1px rgba(255,255,255,.04),
+    0 0 48px rgba(34,197,94,.06);
+  padding: 14px;
+  position:relative;
+  overflow:hidden;
+}
+.chart-box::before{
+  content:"";
+  position:absolute;
+  inset:-80px -120px auto auto;
+  width:240px;height:240px;
+  background: radial-gradient(circle, rgba(34,197,94,.12), transparent 65%);
+  opacity:.6;
+  transform: rotate(12deg);
+  pointer-events:none;
+}
+.chart-box::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(120deg, rgba(255,255,255,.08), transparent 44%);
+  opacity:.14;
+  pointer-events:none;
+}
+.chart-box canvas{
+  width:100% !important;
+  height: 330px !important;
+}
+
+/* ===== Alerts ===== */
+.alerts{
+  margin-top: 14px;
+  border-radius: var(--r16);
+  background: rgba(30,41,59,.52);
+  border: 1px solid var(--b1);
+  box-shadow: var(--shadowB);
+  padding: 14px;
+}
+.alerts h3{
+  margin:0 0 10px;
+  font-size: 13px;
+  letter-spacing:.2px;
+}
+.alert-item{
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  color: rgba(242,242,242,.70);
+  font-size: 12.5px;
+}
+.alert-item:last-child{ border-bottom:none; }
+
+/* ===== Responsive ===== */
+@media (max-width: 920px){
+  .navbar{ padding:16px 18px; }
+  .span-3{ grid-column: span 6; }
+  .span-6{ grid-column: span 12; }
+  #riskGauge{ width:190px !important; height:190px !important; }
+}
+@media (max-width: 520px){
+  .span-3{ grid-column: span 12; }
+  .chart-box canvas{ height: 280px !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="logo">ThermaWise</div>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="dashboard.html" style="opacity:1;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.18);">Dashboard</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="future.html">Future</a>
+    <a href="more.html">More</a>
+  </div>
+</div>
+
+<div class="container">
+  <h1>Battery Dashboard</h1>
+
+  <!-- KPI + Risk Gauge + Prediction -->
+  <div class="dashboard-grid">
+    <div class="card span-3">
+      <div class="card-title">Temperature</div>
+      <div class="card-value" id="temp">--</div>
+    </div>
+
+    <div class="card span-3">
+      <div class="card-title">Voltage</div>
+      <div class="card-value" id="voltage">--</div>
+    </div>
+
+    <div class="card span-3">
+      <div class="card-title">Current</div>
+      <div class="card-value" id="current">--</div>
+    </div>
+
+    <div class="card span-3">
+      <div class="card-title">State of Charge</div>
+      <div class="card-value" id="soc">--</div>
+    </div>
+
+    <div class="card span-6" id="gaugeBox">
+      <div class="card-title">Thermal Risk</div>
+      <canvas id="riskGauge" width="200" height="200"></canvas>
+      <div class="card-value" id="risk">--</div>
+    </div>
+
+    <div class="card span-6" id="predictionCard">
+      <div class="card-title">Prediction (30 min)</div>
+      <div class="card-value" id="prediction">--</div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="status-box">
+    <div class="status-label">System Status</div>
+    <div id="status" class="safe">SAFE</div>
+  </div>
+
+  <!-- TEMP CHART -->
+  <div class="chart-box">
+    <canvas id="tempChart"></canvas>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="alerts">
+    <h3>System Alerts</h3>
+    <div class="alert-item">No alerts detected</div>
+  </div>
+</div>
+
+<script>
+let tempChart;
+let riskChart;
+
+async function fetchData(){
+  const res = await fetch("data/thermawise_dashboard_data.json?ts="+Date.now());
+  const data = await res.json();
+  return data;
+}
+
+function setStatus(status){
+  const el = document.getElementById("status");
+  el.innerText = status.toUpperCase();
+  el.className = (status==="Safe") ? "safe" :
+                 (status==="Warning") ? "warning" : "protection";
+}
+
+function renderCards(d){
+  document.getElementById("temp").innerText = d.now.temperature.toFixed(1) + " °C";
+  document.getElementById("voltage").innerText = d.now.voltage.toFixed(1) + " V";
+  document.getElementById("current").innerText = d.now.current.toFixed(1) + " A";
+  document.getElementById("soc").innerText = Math.round(d.now.soc_percent) + " %";
+  document.getElementById("risk").innerText = Math.round(d.now.risk_score) + " / 100";
+  document.getElementById("prediction").innerText =
+    "+" + d.prediction.predicted_temperature.toFixed(1) + " °C";
+  setStatus(d.now.status);
+}
+
+/* ===== Normalizer (NEW) ===== */
+function normalizeTimeseries(ts){
+  // يقبل الصيغتين:
+  // 1) {t, temp}
+  // 2) {t_global, Temperature_measured}
+  return (ts || []).map((x, i) => {
+    const temp =
+      (x.temp ?? x.Temperature_measured ?? x.temperature ?? x.Temperature ?? null);
+
+    const t =
+      (x.t ??
+       (typeof x.t_global === "number"
+         ? new Date(x.t_global * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+         : null) ??
+       (x.time ?? null) ??
+       String(i));
+
+    return { t, temp: Number(temp) };
+  }).filter(p => Number.isFinite(p.temp));
+}
+
+function renderTempChart(timeseries){
+  const norm = normalizeTimeseries(timeseries);
+  const labels = norm.map(x=>x.t);
+  const temps  = norm.map(x=>x.temp);
+
+  const ctx = document.getElementById("tempChart").getContext("2d");
+
+  if(!tempChart){
+    tempChart = new Chart(ctx,{
+      type:"line",
+      data:{
+        labels,
+        datasets:[{
+          data:temps,
+          borderColor:"#22C55E",
+          backgroundColor:"rgba(34,197,94,.18)",
+          tension:.35,
+          fill:true,
+          borderWidth:2,
+          pointRadius:2.5,
+          pointHoverRadius:4
+        }]
+      },
+      options:{
+        plugins:{legend:{display:false}},
+        scales:{
+          x:{ticks:{color:"#F2F2F2"}, grid:{color:"rgba(255,255,255,.05)"}},
+          y:{ticks:{color:"#F2F2F2"}, grid:{color:"rgba(255,255,255,.05)"}}
+        }
+      }
+    });
+  }else{
+    tempChart.data.labels = labels;
+    tempChart.data.datasets[0].data = temps;
+    tempChart.update();
+  }
+}
+
+function renderRiskGauge(riskValue){
+  const ctx = document.getElementById("riskGauge").getContext("2d");
+
+  let color="#22C55E";
+  if(riskValue>40) color="#F59E0B";
+  if(riskValue>70) color="#EF4444";
+
+  if(!riskChart){
+    riskChart = new Chart(ctx,{
+      type:"doughnut",
+      data:{
+        datasets:[{
+          data:[riskValue,100-riskValue],
+          backgroundColor:[color,"#1E293B"],
+          borderWidth:0
+        }]
+      },
+      options:{
+        cutout:"70%",
+        plugins:{legend:{display:false}, tooltip:{enabled:false}}
+      }
+    });
+  }else{
+    riskChart.data.datasets[0].data=[riskValue,100-riskValue];
+    riskChart.data.datasets[0].backgroundColor=[color,"#1E293B"];
+    riskChart.update();
+  }
+}
+
+function slightDrift(data){
+  // محاكاة تغيّر بسيط لو كان الملف ثابتًا
+  data.now.temperature += (Math.random()*0.6 - 0.3);
+  data.now.current     += (Math.random()*0.4 - 0.2);
+  data.now.voltage     += (Math.random()*0.2 - 0.1);
+  data.now.soc_percent -= (Math.random()*0.05);
+  data.now.risk_score  = Math.max(0, Math.min(100, data.now.risk_score + (Math.random()*2-1)));
+
+  // timeseries may come in different keys, we still keep a simple {t,temp} update if possible
+  if(Array.isArray(data.timeseries) && data.timeseries.length){
+    const norm = normalizeTimeseries(data.timeseries);
+    const last = norm[norm.length-1] || {temp: data.now.temperature};
+    const nextTemp = last.temp + (Math.random()*0.5 - 0.2);
+    const nextTime = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    // push in {t,temp} format (safe for our renderer)
+    data.timeseries = (norm.concat([{t: nextTime, temp: nextTemp}])).slice(-20);
+  }else{
+    data.timeseries = [{t: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}), temp: data.now.temperature}];
+  }
+
+  // تحديث الحالة
+  if(data.now.temperature < 40) data.now.status="Safe";
+  else if(data.now.temperature < 50) data.now.status="Warning";
+  else data.now.status="Protection";
+
+  data.prediction.predicted_temperature = data.now.temperature + 2 + Math.random();
+  return data;
+}
+
+async function update(){
+  const raw = await fetchData();
+  const data = slightDrift(raw);
+
+  renderCards(data);
+  renderTempChart(data.timeseries);
+  renderRiskGauge(data.now.risk_score);
+}
+
+// أول تحميل
+update();
+
+// تحديث كل 5 ثوانٍ
+setInterval(update, 5000);
+</script>
+
+</body>
+</html>

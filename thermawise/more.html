@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>ThermaWise | More</title>
+
+<style>
+:root{
+  --bg:#0F172A;
+  --text:#FAFAFA;
+  --text2:#F2F2F2;
+
+  --safe:#22C55E;
+  --warn:#F59E0B;
+  --prot:#EF4444;
+
+  --muted: rgba(242,242,242,.72);
+  --b1: rgba(255,255,255,.08);
+  --b2: rgba(255,255,255,.12);
+
+  --r16:16px;
+  --r18:18px;
+
+  --shadowA: 0 18px 55px rgba(0,0,0,.38);
+  --shadowB: 0 10px 22px rgba(0,0,0,.25);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x:hidden;
+
+  background:
+    radial-gradient(900px 520px at 18% 12%, rgba(34,197,94,.10), transparent 60%),
+    radial-gradient(850px 520px at 84% 28%, rgba(245,158,11,.08), transparent 62%),
+    radial-gradient(950px 620px at 60% 90%, rgba(239,68,68,.08), transparent 65%),
+    linear-gradient(180deg, rgba(255,255,255,.03), transparent 40%),
+    var(--bg);
+}
+
+/* ===== Navbar ===== */
+.navbar{
+  position: sticky; top:0; z-index:50;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 60px;
+  background: rgba(15,23,42,.58);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.logo{
+  display:flex; align-items:center; gap:10px;
+  font-weight:700; letter-spacing:.2px;
+}
+.logo::before{
+  content:""; width:10px;height:10px;border-radius:50%;
+  background: var(--safe);
+  box-shadow: 0 0 18px rgba(34,197,94,.45);
+  display:inline-block;
+}
+
+.nav-links{ display:flex; align-items:center; gap:10px; }
+.nav-links a{
+  text-decoration:none;
+  color:var(--text2);
+  opacity:.75;
+  padding:10px 10px;
+  border-radius:10px;
+  transition:.22s ease;
+  font-size:14px;
+}
+.nav-links a:hover{ opacity:1; background: rgba(255,255,255,.06); }
+.nav-links a.active{
+  opacity:1;
+  background: rgba(34,197,94,.10);
+  border:1px solid rgba(34,197,94,.18);
+}
+
+/* ===== Layout ===== */
+.container{
+  width:min(1100px, 92vw);
+  margin:auto;
+  padding:28px 0 44px;
+}
+
+.header{
+  max-width: 78ch;
+  margin-bottom: 16px;
+}
+h1{
+  margin:0 0 8px;
+  font-size:24px;
+  letter-spacing:.2px;
+}
+.sub{
+  margin:0;
+  color: var(--muted);
+  font-size:13.5px;
+  line-height:1.7;
+}
+
+/* ===== Grid ===== */
+.grid{
+  margin-top: 16px;
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap:12px;
+}
+
+.span-6{ grid-column: span 6; }
+.span-4{ grid-column: span 4; }
+.span-8{ grid-column: span 8; }
+.span-12{ grid-column: span 12; }
+
+/* ===== Card (Premium) ===== */
+.card{
+  border-radius: var(--r18);
+  background: linear-gradient(180deg, rgba(30,41,59,.72), rgba(15,23,42,.50));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: var(--shadowB);
+  padding:16px 16px 14px;
+  position:relative;
+  overflow:hidden;
+  transition:.22s ease;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-120px auto auto -120px;
+  width:260px;height:260px;
+  background: radial-gradient(circle, rgba(34,197,94,.12), transparent 65%);
+  opacity:.40;
+  pointer-events:none;
+}
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(120deg, rgba(255,255,255,.08), transparent 44%);
+  opacity:.10;
+  pointer-events:none;
+}
+.card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.14);
+  box-shadow: 0 18px 45px rgba(0,0,0,.30);
+}
+
+.card-title{
+  font-size:12px;
+  color: rgba(242,242,242,.82);
+  margin:0 0 10px;
+  letter-spacing:.25px;
+  text-transform: none;
+}
+.p{
+  margin:0;
+  color: rgba(242,242,242,.74);
+  line-height:1.75;
+  font-size:13px;
+}
+
+/* ===== Prototype pills ===== */
+.pill-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+  color: rgba(242,242,242,.82);
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.15px;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background: var(--safe);
+  box-shadow: 0 0 12px rgba(34,197,94,.22);
+}
+.dot.warn{ background: var(--warn); box-shadow: 0 0 12px rgba(245,158,11,.18); }
+.dot.prot{ background: var(--prot); box-shadow: 0 0 12px rgba(239,68,68,.16); }
+
+/* ===== Quick Actions (more professional) ===== */
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.btns{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.btn{
+  border:none;
+  cursor:pointer;
+  border-radius:12px;
+  padding:12px 14px;
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:.2px;
+  transition:.2s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.btn.primary{
+  background: var(--safe);
+  color:white;
+  box-shadow: 0 14px 30px rgba(34,197,94,.20);
+}
+.btn.primary:hover{ transform: translateY(-2px); box-shadow: 0 18px 38px rgba(34,197,94,.26); }
+.btn.ghost{
+  background: rgba(255,255,255,.06);
+  color: var(--text2);
+  border:1px solid rgba(255,255,255,.10);
+}
+.btn.ghost:hover{ transform: translateY(-2px); background: rgba(255,255,255,.08); }
+.btn:focus-visible{
+  outline:2px solid rgba(34,197,94,.35);
+  outline-offset:3px;
+}
+
+.hr{
+  height:1px;
+  background: rgba(255,255,255,.06);
+  margin:10px 0 6px;
+}
+.tip{
+  color: rgba(242,242,242,.65);
+  font-size:12.5px;
+  line-height:1.6;
+}
+
+/* ===== Two info cards feel “dense but clean” ===== */
+.card.compact .p{ font-size:12.8px; opacity:.92; }
+
+/* ===== FAQ ===== */
+.faq details{
+  border:1px solid rgba(255,255,255,.08);
+  background: rgba(15,23,42,.28);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom:10px;
+  transition:.2s ease;
+}
+.faq details[open]{
+  background: rgba(15,23,42,.34);
+  border-color: rgba(255,255,255,.12);
+}
+.faq summary{
+  cursor:pointer;
+  font-weight:900;
+  font-size:13px;
+  color: rgba(242,242,242,.90);
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{
+  content:"+";
+  font-weight:900;
+  opacity:.7;
+}
+.faq details[open] summary::after{ content:"–"; opacity:.9; }
+.faq p{
+  margin:10px 0 0;
+  color: rgba(242,242,242,.72);
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* ===== Footer ===== */
+.footer{
+  margin-top:16px;
+  color: rgba(242,242,242,.55);
+  font-size:12.5px;
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:14px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 920px){
+  .navbar{ padding:16px 18px; }
+  .span-6, .span-4, .span-8{ grid-column: span 12; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="logo">ThermaWise</div>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="future.html">Future</a>
+    <a class="active" href="more.html">More</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="header">
+    <h1>More</h1>
+    <p class="sub">
+      Quick tools and product notes for the ThermaWise prototype. Built to demonstrate monitoring, prediction, and protection logic.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <!-- Prototype Notes -->
+    <div class="card span-8">
+      <div class="card-title">Prototype Mode</div>
+      <p class="p">
+        This demo uses simulated battery data (dataset-driven) to showcase system behavior. In the full version,
+        the same dashboard will stream real telemetry from ESP32 + sensors (temperature, voltage, current, SOC).
+      </p>
+      <div class="pill-row">
+        <span class="pill"><span class="dot"></span>Safe</span>
+        <span class="pill"><span class="dot warn"></span>Warning</span>
+        <span class="pill"><span class="dot prot"></span>Protection</span>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card span-4">
+      <div class="card-title">Quick Actions</div>
+      <div class="actions">
+        <p class="p">Shortcuts for the demo flow.</p>
+        <div class="btns">
+          <button class="btn primary" onclick="location.href='dashboard.html'">Open Dashboard</button>
+          <button class="btn ghost" onclick="location.href='how-it-works.html'">System Logic</button>
+          <button class="btn ghost" onclick="location.href='future.html'">Roadmap</button>
+        </div>
+        <div class="hr"></div>
+        <p class="tip">Tip: Present Dashboard first, then How it works, then Future.</p>
+      </div>
+    </div>
+
+    <!-- Pricing / Business model -->
+    <div class="card span-6 compact">
+      <div class="card-title">Business Model (Demo)</div>
+      <p class="p">
+        Core monitoring is free. Premium analytics includes predictive maintenance insights,
+        degradation trends, personalized alerts, and automated recommendations based on weather + usage patterns.
+      </p>
+    </div>
+
+    <!-- Security -->
+    <div class="card span-6 compact">
+      <div class="card-title">Security (Demo)</div>
+      <p class="p">
+        In production, device-to-cloud messaging will use TLS encryption and authenticated topics.
+        Local fallback mode keeps the system running even if connectivity drops.
+      </p>
+    </div>
+
+    <!-- FAQ -->
+    <div class="card span-12 faq">
+      <div class="card-title">FAQ</div>
+
+      <details>
+        <summary>Why do predictions matter?</summary>
+        <p>
+          Prediction enables early intervention. Instead of reacting after overheating, ThermaWise reduces load
+          before reaching unsafe temperature—protecting performance and extending lifespan.
+        </p>
+      </details>
+
+      <details>
+        <summary>Is this connected to a real battery?</summary>
+        <p>
+          Not in this prototype. The UI and logic are fully ready; the current data source is simulation-driven.
+          Hardware streaming is the next step.
+        </p>
+      </details>
+
+      <details>
+        <summary>What is the “Protection” action?</summary>
+        <p>
+          A preventive control strategy that reduces usage (via MOSFET/DC converter control logic) when predicted risk is high,
+          and sends alerts to the user.
+        </p>
+      </details>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    ThermaWise • Prototype Interface • Dark UI #0F172A • Cards #1E293B
+  </div>
+</div>
+
+</body>
+</html>
